@@ -1,12 +1,13 @@
 package qa.guru.spring_map.data;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import qa.guru.spring_map.domain.Country;
 
 import java.util.Objects;
 import java.util.UUID;
 
-
+@Data
 @Entity
 @Table(name = "country", schema = "spring_map")
 public class CountryEntity {
@@ -32,38 +33,6 @@ public class CountryEntity {
         this.name = country.getName();
         this.coordinates = country.getCoordinates();
         this.code = country.getCode();
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
-
-    public String getCoordinates() {
-        return coordinates;
-    }
-
-    public void setCoordinates(String coordinates) {
-        this.coordinates = coordinates;
     }
 
     @Override

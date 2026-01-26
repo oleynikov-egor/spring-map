@@ -17,22 +17,22 @@ public class CountyController {
         this.countryService = (DbCountryService) countryService;
     }
 
-    @GetMapping("/get")
+    @GetMapping()
     public Country findByCode(@RequestParam String code) {
         return countryService.findByCode(code);
     }
 
-    @PostMapping("/add")
+    @PostMapping()
     public Country addCountry(@RequestBody Country country) {
         return countryService.addCountry(country);
     }
 
-    @PatchMapping("/edit")
-    public Country editCountry(@RequestParam String oldName, @RequestParam String newName) {
-        return countryService.editCountryName(oldName, newName);
+    @PatchMapping()
+    public Country editCountry(@RequestParam String code, @RequestParam String newName) {
+        return countryService.editCountryName(code, newName);
     }
 
-    @DeleteMapping("/delete")
+    @DeleteMapping()
     public void deleteCountry(@RequestParam String name) {
         countryService.deleteCountryByName(name);
     }

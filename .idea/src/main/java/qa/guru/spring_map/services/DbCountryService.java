@@ -28,11 +28,11 @@ public class DbCountryService implements CountryService {
     }
 
     @Override
-    public Country editCountryName(String oldName, String newName) {
-        CountryEntity entity = countryRepository.findByName(oldName);
+    public Country editCountryName(String code, String newName) {
+        CountryEntity entity = countryRepository.findByCode(code);
         entity.setName(newName);
         countryRepository.save(entity);
-        return new Country(countryRepository.findByName(newName));
+        return new Country(countryRepository.findByCode(code));
     }
 
     public void deleteCountryByName(String name) {
